@@ -1,70 +1,191 @@
-# Getting Started with Create React App
+# E-commerce Pulse
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend React untuk simulasi pembelian paket data, top up saldo, riwayat transaksi, dan panel admin CRUD paket.
 
-## Available Scripts
+## Fitur
 
-In the project directory, you can run:
+- Login dengan role `Customer` dan `Admin`
+- Beranda customer dengan rekomendasi paket
+- Pembelian paket dengan pembayaran via saldo
+- Top up saldo dengan metode `QRIS` dan `Transfer Bank`
+- Riwayat transaksi model inbox
+- Profil user
+- Admin CRUD paket langsung ke `json-server`
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React
+- Material UI
+- React Router
+- Axios
+- json-server
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Prasyarat
 
-### `npm test`
+- Node.js 18+ disarankan
+- npm
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Install
 
-### `npm run build`
+```bash
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Konfigurasi Environment
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Project ini memakai variable:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```env
+REACT_APP_API_BASE_URL=
+```
 
-### `npm run eject`
+File yang tersedia:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- `.env` untuk environment aktif lokal
+- `.env.example` sebagai contoh
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Menjalankan Dengan Backend Railway
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Jika ingin memakai backend yang sudah di-deploy:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Isi file `.env`
 
-## Learn More
+```env
+REACT_APP_API_BASE_URL=https://provider-commerce-backend-production.up.railway.app
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+2. Jalankan frontend
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm start
+```
 
-### Code Splitting
+3. Buka:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```text
+http://localhost:3000
+```
 
-### Analyzing the Bundle Size
+## Menjalankan Dengan json-server Lokal
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Jika ingin pakai database lokal dari `db.json`, gunakan opsi ini.
 
-### Making a Progressive Web App
+1. Ubah `.env` menjadi:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```env
+REACT_APP_API_BASE_URL=http://localhost:3001
+```
 
-### Advanced Configuration
+2. Jalankan `json-server`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+npx json-server --watch db.json --port 3001
+```
 
-### Deployment
+3. Di terminal lain, jalankan frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```bash
+npm start
+```
 
-### `npm run build` fails to minify
+4. Buka:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```text
+http://localhost:3000
+```
+
+Catatan:
+
+- Frontend berjalan di `3000`
+- `json-server` lokal sebaiknya di `3001` agar tidak bentrok
+- Jika Anda ingin memakai file database lain, ganti `db.json` dengan nama file yang diinginkan, misalnya:
+
+```bash
+npx json-server --watch db-1774684220830.json --port 3001
+```
+
+## Akun Demo
+
+### Customer
+
+```text
+Email: john@example.com
+Password: password123
+
+Email: jane@example.com
+Password: password123
+```
+
+### Admin
+
+```text
+Email: admin@example.com
+Password: admin123
+```
+
+## Scripts
+
+### Menjalankan frontend
+
+```bash
+npm start
+```
+
+### Build production
+
+```bash
+npm run build
+```
+
+### Test
+
+```bash
+npm test
+```
+
+## Struktur API yang Dipakai
+
+Frontend mengakses resource berikut:
+
+- `/users`
+- `/packages`
+- `/transactions`
+- `/topups`
+
+Contoh schema `packages`:
+
+```json
+{
+  "id": 1,
+  "name": "1GB Package",
+  "price": 10,
+  "data_amount": 1,
+  "type": "internet",
+  "is_combo": true
+}
+```
+
+## Deploy Frontend
+
+Untuk deploy ke Vercel:
+
+1. Set environment variable:
+
+```env
+REACT_APP_API_BASE_URL=https://provider-commerce-backend-production.up.railway.app
+```
+
+2. Jalankan build atau deploy dari repository
+
+```bash
+npm run build
+```
+
+3. Pastikan backend sudah aktif dan mengizinkan request dari frontend
+
+## Catatan
+
+- Halaman root `/` adalah halaman login
+- Customer akan diarahkan ke `/beranda`
+- Admin akan diarahkan ke `/admin`
+- Jika mengganti backend URL, cukup ubah `REACT_APP_API_BASE_URL` tanpa perlu edit file komponen satu per satu
