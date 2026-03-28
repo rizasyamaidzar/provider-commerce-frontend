@@ -9,8 +9,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import api from "../api";
 
 const Login = ({ setIsLoggedIn, setCurrentUser }) => {
   const [email, setEmail] = useState("");
@@ -22,7 +22,7 @@ const Login = ({ setIsLoggedIn, setCurrentUser }) => {
     event?.preventDefault();
 
     try {
-      const response = await axios.get("http://localhost:3000/users");
+      const response = await api.get("/users");
       const user = response.data.find(
         (u) => u.email === email && u.password === password,
       );

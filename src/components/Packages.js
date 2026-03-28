@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Alert, Box, Container, Stack, Typography } from "@mui/material";
-import axios from "axios";
+import api from "../api";
 import PackageListItem from "./PackageListItem";
 
 const Packages = () => {
@@ -13,7 +13,7 @@ const Packages = () => {
 
   const fetchPackages = async () => {
     try {
-      const response = await axios.get("http://localhost:3000/packages");
+      const response = await api.get("/packages");
       setPackages(response.data);
     } catch (fetchError) {
       setError("Data paket gagal dimuat.");

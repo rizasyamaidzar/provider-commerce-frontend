@@ -13,12 +13,12 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import axios from "axios";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import { useNavigate } from "react-router-dom";
+import api from "../api";
 
 const initialForm = {
   name: "",
@@ -48,7 +48,7 @@ function AdminDashboard({ currentUser, onLogout }) {
     setLoading(true);
 
     try {
-      const response = await axios.get("http://localhost:3000/packages");
+      const response = await api.get("/packages");
       const sortedPackages = [...response.data].sort(
         (a, b) => Number(b.id) - Number(a.id),
       );
@@ -122,13 +122,10 @@ function AdminDashboard({ currentUser, onLogout }) {
 
     try {
       if (editingId) {
-        await axios.patch(
-          `http://localhost:3000/packages/${editingId}`,
-          payload,
-        );
+        await api.patch(`/packages/${editingId}`, payload);
         setMessage("Paket berhasil diperbarui.");
       } else {
-        await axios.post("http://localhost:3000/packages", payload);
+        await api.post("/packages", payload);
         setMessage("Paket baru berhasil ditambahkan.");
       }
 
@@ -152,7 +149,7 @@ function AdminDashboard({ currentUser, onLogout }) {
     setError("");
 
     try {
-      await axios.delete(`http://localhost:3000/packages/${id}`);
+      await api.delete(`/packages/${id}`);
       setMessage("Paket berhasil dihapus.");
 
       if (editingId === id) {

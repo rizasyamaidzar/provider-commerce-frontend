@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
-import axios from "axios";
 import { Link } from "react-router-dom";
+import api from "../api";
 import HistoryInboxItem from "./HistoryInboxItem";
 
 const monthFormatter = new Intl.DateTimeFormat("id-ID", {
@@ -75,9 +75,9 @@ function History({ currentUser }) {
   useEffect(() => {
     const fetchData = async () => {
       const [packagesRes, transactionsRes, topupsRes] = await Promise.all([
-        axios.get("http://localhost:3000/packages"),
-        axios.get("http://localhost:3000/transactions"),
-        axios.get("http://localhost:3000/topups"),
+        api.get("/packages"),
+        api.get("/transactions"),
+        api.get("/topups"),
       ]);
 
       const packages = packagesRes.data;

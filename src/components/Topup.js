@@ -14,7 +14,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import axios from "axios";
+import api from "../api";
 
 const topupOptions = [
   { amount: 2000, payAmount: 3300, discount: 6 },
@@ -72,7 +72,7 @@ function Topup({ currentUser, setCurrentUser }) {
     try {
       const newBalance = (Number(currentUser.balance) || 0) + selectedOption.amount;
 
-      await axios.post("http://localhost:3000/topups", {
+      await api.post("/topups", {
         user_id: currentUser.id,
         amount: selectedOption.amount,
         method: selectedMethod.id,
@@ -80,7 +80,7 @@ function Topup({ currentUser, setCurrentUser }) {
         date: new Date().toISOString().split("T")[0],
       });
 
-      await axios.patch(`http://localhost:3000/users/${currentUser.id}`, {
+      await api.patch(`/users/${currentUser.id}`, {
         balance: newBalance,
       });
 

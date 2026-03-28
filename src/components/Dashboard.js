@@ -10,8 +10,8 @@ import {
   Typography,
 } from "@mui/material";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import axios from "axios";
 import { Link } from "react-router-dom";
+import api from "../api";
 import PackageListItem from "./PackageListItem";
 
 const formatRupiah = (value) => {
@@ -30,7 +30,7 @@ const Dashboard = ({ currentUser }) => {
   React.useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/packages");
+        const response = await api.get("/packages");
         const latestPackages = [...response.data].reverse();
         setRecommendedPackages(latestPackages.slice(0, 5));
         setComboPackage(

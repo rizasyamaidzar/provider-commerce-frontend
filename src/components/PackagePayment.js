@@ -15,8 +15,8 @@ import {
 } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import SimCardOutlinedIcon from "@mui/icons-material/SimCardOutlined";
-import axios from "axios";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import api from "../api";
 
 const formatRupiah = (value) =>
   new Intl.NumberFormat("id-ID", {
@@ -44,9 +44,7 @@ function PackagePayment({ currentUser, setCurrentUser }) {
   React.useEffect(() => {
     const fetchPackage = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/packages/${packageId}`,
-        );
+        const response = await api.get(`/packages/${packageId}`);
         setPkg(response.data);
       } catch (fetchError) {
         setError("Paket tidak ditemukan.");
@@ -78,7 +76,7 @@ function PackagePayment({ currentUser, setCurrentUser }) {
           parseDataAmount(pkg.data_amount),
       };
 
-      await axios.post("http://localhost:3000/transactions", {
+      await api.post("/transactions", {
         user_id: currentUser.id,
         package_id: pkg.id,
         price: pkg.price,
@@ -87,7 +85,7 @@ function PackagePayment({ currentUser, setCurrentUser }) {
         date: new Date().toISOString().split("T")[0],
       });
 
-      await axios.patch(`http://localhost:3000/users/${currentUser.id}`, {
+      await api.patch(`/users/${currentUser.id}`, {
         balance: updatedUser.balance,
         package_amount: updatedUser.package_amount,
       });
